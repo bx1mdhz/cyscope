@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<h1>Scan: {{scan.target}}</h1>
+<p><a href="{{url_for('scans')}}">← Back to Scans</a> · <a href="{{url_for('vulnerabilities', scan_id=scan.id)}}">See these in Vulnerabilities</a></p>
+<div class="card"><p><b>Workspace:</b> {{scan.ws}} &nbsp;|&nbsp; <b>Date:</b> {{scan.created}} &nbsp;|&nbsp; <b>Status:</b> {{scan.status}}</p>
+<p><b>Findings:</b> {{scan.findings_count}} &nbsp;|&nbsp; <b>Posture:</b> {{scan.posture_before}} → {{scan.posture_after}}</p></div>
+<h2>Vulnerabilities from this scan ({{vulns|length}})</h2>
+{% if vulns %}<table><tr><th>Finding</th><th>Risk</th><th>Severity</th><th>Status</th><th>Actions</th></tr>
+{% for v in vulns %}<tr><td>{{v.title}}{% if v.cve_ref %}<br><small>CVE: {{v.cve_ref}}</small>{% endif %}<br><small>{{v.description}}</small><br><small>Fix: {{v.recommendation}}</small></td><td>{{v.risk_score}}</td><td><span class="sev {{v.severity|lower}}">{{v.severity}}</span></td><td>{{v.status}}</td><td><a href="{{url_for('explain', vid=v.id)}}">Explain (AI assistant)</a><form method="post" action="{{url_for('vuln_status', vid=v.id)}}?scan_id={{scan.id}}"><select name="status"><option value="open">open</option><option value="fixed">fixed</option><option value="false_positive">false positive</option><option value="accepted">accepted risk</option></select><button>Set</button></form></td></tr>{% endfor %}</table>
+{% else %}<p>No vulnerabilities recorded for this scan.</p>{% endif %}{% endblock %}

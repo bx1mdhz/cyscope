@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}<h1>{{T('scans')}}</h1>
+<div class="card"><h3>Run a safe scan</h3><p class="muted">Safe checks only: HTTP headers, TLS expiry, open common ports (TCP connect). No exploitation, no payloads. Private / localhost targets are blocked.</p>
+<form method="post"><label>Workspace<select name="workspace_id">{% for w in workspaces %}<option value="{{w.id}}">{{w.name}}</option>{% endfor %}</select></label>
+<label>Asset<select name="asset_id"><option value="">—</option>{% for a in assets %}<option value="{{a.id}}">{{a.name}} — {{a.url}}</option>{% endfor %}</select></label>
+<label>URL to scan<input name="url" placeholder="https://example.com" required></label><label>Scope (what is authorised)<input name="scope" placeholder="e.g. public website only"></label>
+<label><input type="checkbox" name="authorize" required> I own this asset or have written permission to scan it</label><button>Run safe scan</button></form>
+<p><a href="{{url_for('compare_scans')}}">Compare scans (history)</a></p></div>
+<p class="muted">Click a scan to see only its vulnerabilities.</p>
+<table><tr><th>Target</th><th>Workspace</th><th>Findings</th><th>Posture</th><th>Date</th></tr>{% for s in scans %}<tr><td><a href="{{url_for('scan_detail', scan_id=s.id)}}"><b>{{s.target}}</b></a></td><td>{{s.ws}}</td><td>{{s.findings_count}}</td><td>{{s.posture_before}} → {{s.posture_after}}</td><td>{{s.created}}</td></tr>{% endfor %}</table>{% endblock %}

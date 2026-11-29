@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyscope</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><header class="top"><div class="brand">🛡️ Cyscope <span>Unified Risk &amp; Vulnerability Management</span></div>
+<nav><a href="{{url_for('dashboard')}}">{{T('dashboard')}}</a><a href="{{url_for('clients')}}">{{T('clients')}}</a><a href="{{url_for('assets')}}">{{T('assets')}}</a><a href="{{url_for('scans')}}">{{T('scans')}}</a><a href="{{url_for('vulnerabilities')}}">{{T('vulnerabilities')}}</a><a href="{{url_for('remediation')}}">{{T('remediation')}}</a><a href="{{url_for('reports')}}">{{T('reports')}}</a><a href="{{url_for('settings')}}">{{T('settings')}}</a><a href="{{url_for('audit')}}">{{T('audit_log')}}</a></nav>
+<div class="lang"><a href="/lang/en">EN</a> | <a href="/lang/fr">FR</a> | <a href="/lang/ar">AR</a> &nbsp;<a href="{{url_for('logout')}}">{{T('logout')}}</a></div></header>
+<main>{% with m=get_flashed_messages(with_categories=true) %}{% for c,msg in m %}<div class="flash {{c}}">{{msg}}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main><footer>DEMO data where labelled · Cyscope 1.0 · Safe scanning only — authorised targets only · BY: KADIM Mohamed</footer></body></html>

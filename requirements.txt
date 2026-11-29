@@ -1,0 +1,8 @@
+Flask==3.0.3
+requests==2.32.3
+reportlab==4.2.2
+pyotp==2.9.0
+arabic-reshaper==3.0.0
+# python-bidi 0.4.2 is pure Python (no Rust/maturin). 0.6.x fails to build
+# on Python 3.14 (PyO3 max 3.13) — Kali ships Python 3.14.
+python-bidi==0.4.2

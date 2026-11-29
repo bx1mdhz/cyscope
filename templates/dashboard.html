@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<h1>{{T('dashboard')}}</h1>
+<div class="grid"><div class="card score"><div class="big">{{posture}}/100</div><div>{{T('posture')}}</div><div class="bar"><div style="width:{{posture}}%"></div></div></div>
+<div class="card"><h3>{{T('open_findings')}}: {{total_open}}</h3><p>Critical {{counts.critical}} · High {{counts.high}} · Medium {{counts.medium}} · Low {{counts.low}}</p>
+<div class="bar red"><div style="width:{{counts.critical*10}}%"></div></div></div>
+<div class="card"><h3>Lifecycle</h3><ol class="steps"><li>Discover</li><li>Detect</li><li>Analyse risk</li><li>Assign</li><li>Track repair</li><li>Rescan &amp; verify</li><li>Update posture</li></ol></div></div>
+<h2>Top vulnerabilities</h2><table><tr><th>Finding</th><th>Risk</th><th>Severity</th><th>Status</th></tr>{% for v in vulns %}<tr><td>{{v.title}}</td><td>{{v.risk_score}}</td><td><span class="sev {{v.severity|lower}}">{{v.severity}}</span></td><td>{{v.status}}</td></tr>{% endfor %}</table>
+<h2>Recent scans</h2><table><tr><th>Target</th><th>Findings</th><th>Posture</th><th>Date</th></tr>{% for s in scans %}<tr><td>{{s.target}}</td><td>{{s.findings_count}}</td><td>{{s.posture_before}} → {{s.posture_after}}</td><td>{{s.created}}</td></tr>{% endfor %}</table>
+{% endblock %}

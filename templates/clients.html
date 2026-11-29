@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h1>{{T('clients')}}</h1>
+<div class="grid">{% for w in workspaces %}<div class="card"><h3>{{w.name}}</h3><p>{{w.city}} · {{w.type}} · {{w.assets}} asset(s)</p><p>Posture: <b>{{w.posture}}/100</b></p><div class="bar"><div style="width:{{w.posture}}%"></div></div>
+<form method="post" action="{{url_for('delete_client', wid=w.id)}}" onsubmit="return confirm('Delete?')"><button class="danger">Delete</button></form></div>{% endfor %}</div>
+<div class="card"><h3>Add workspace / client</h3><form method="post"><label>Name<input name="name" required></label><label>Type<input name="type" value="client"></label><label>City<input name="city" value="Agadir"></label><label>Contact<input name="contact"></label><button>Add</button></form></div>{% endblock %}

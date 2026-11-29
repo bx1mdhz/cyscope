@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>{{T('audit_log')}}</h1><table><tr><th>Date</th><th>User</th><th>Action</th><th>Detail</th></tr>{% for r in rows %}<tr><td>{{r.created}}</td><td>{{r.username}}</td><td>{{r.action}}</td><td>{{r.detail}}</td></tr>{% endfor %}</table>{% endblock %}

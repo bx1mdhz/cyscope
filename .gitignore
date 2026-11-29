@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+cyscope.db
+*.pdf
+/tmp/
+# Binary fonts are bundled in the zip download, not in git.
+# On Kali / Linux the app falls back to the system DejaVu Sans fonts.
+fonts/
